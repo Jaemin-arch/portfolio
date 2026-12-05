@@ -1,0 +1,7 @@
+# 운영체제가 몰래 만드는 불필요한 파일은 올리지 않아요
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+*.tmp
+~$*

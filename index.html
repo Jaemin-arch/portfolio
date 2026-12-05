@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIM JAEMIN — FIRST Year · A New Media Archive 2026</title>
+<meta name="description" content="김재민 1학년 포트폴리오 — 동아방송예술대학교 뉴미디어콘텐츠과">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0 L13.6 10.4 L24 12 L13.6 13.6 L12 24 L10.4 13.6 L0 12 L10.4 10.4 Z' fill='%23ff2e88'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Knewave&family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- 로딩 화면 (실시간 게이지) -->
+<div id="intro">
+  <div class="ld-top"><span>KIM JAEMIN</span><span>A NEW MEDIA ARCHIVE · 2026</span></div>
+  <div class="ld-center">
+    <svg class="intro-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 L13.6 10.4 L24 12 L13.6 13.6 L12 24 L10.4 13.6 L0 12 L10.4 10.4 Z"/></svg>
+    <button type="button" class="enter-btn" id="enterBtn" tabindex="-1">ENTER <span aria-hidden="true">→</span></button>
+    <span class="enter-note">SOUND ON — 음악과 함께 들어가요</span>
+  </div>
+  <div class="ld-bottom" aria-hidden="true">
+    <span class="ld-label">LOADING<br>FIRST Year</span>
+    <span class="ld-count"><span id="ldNum">0</span><i>%</i></span>
+  </div>
+  <div class="ld-bar"><i id="ldBar"></i></div>
+</div>
+
+<!-- 커서 따라오는 점 -->
+<div id="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-label"></span></div>
+
+<header class="site-header">
+  <a href="#" class="logo" data-home aria-label="김재민 홈">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M12 0 L13.6 10.4 L24 12 L13.6 13.6 L12 24 L10.4 13.6 L0 12 L10.4 10.4 Z" fill="#ff2e88"/></svg>
+    <span>KIM JAEMIN</span>
+  </a>
+  <nav class="main-nav" aria-label="주요 메뉴">
+    <a href="#work">WORK</a>
+    <a href="#archive">ARCHIVE</a>
+    <a href="#about">ABOUT</a>
+  </nav>
+  <div class="head-right">
+    <button type="button" class="sound-btn" id="soundBtn" aria-pressed="true" aria-label="배경음악 끄기">
+      <span class="sound-txt">SOUND <b>ON</b></span>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <button type="button" class="search-btn" aria-label="작업물 검색" data-open-search>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="home">
+  <!-- 표지 + 스크롤 자유낙하 -->
+  <section id="fall" class="fall" aria-label="표지">
+    <div class="stage" id="stage">
+      <canvas class="grid" id="grid" aria-hidden="true"></canvas>
+      <div class="scene" id="scene">
+        <div class="world" id="world">
+          <canvas class="jumper" id="jumper" role="img" aria-label="점프하는 김재민"></canvas>
+        </div>
+      </div>
+
+      <!-- 성과 (신뢰 요소) -->
+      <a class="highlight" id="highlight" href="#/work/chalna">
+        <span class="hl-label">HIGHLIGHT</span>
+        <span class="hl-big">1차 합격</span>
+        <span class="hl-sub">AI와 함께 그리는 내일의 거리<br>간판 디자인 공모전 — 「반응의 거리」</span>
+      </a>
+      <!-- 분야 필터 -->
+      <nav class="orbit-filter" id="orbitFilter" aria-label="분야 필터"></nav>
+
+      <div class="cover-title" id="coverTitle">
+        <h1>
+          <span class="t-first">FIRST</span>
+          <span class="t-year">Year</span>
+          <svg aria-hidden="true" class="t-swash" viewBox="0 0 420 40"><path d="M6 30 C120 10 260 4 414 8 C300 14 180 22 60 36 Z"/></svg>
+        </h1>
+        <p class="t-sub">A NEW MEDIA ARCHIVE · 2026</p>
+        <a href="#work" class="t-arrow" aria-label="작업 보러 가기">
+          <svg aria-hidden="true" width="36" height="16" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h34M27 1l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="hud">
+        <span class="clock">ANSEONG (KR) <strong id="clockTime">--:--</strong> <span id="clockAmPm">AM</span></span>
+        <button type="button" class="zg" id="zgToggle" aria-pressed="false">
+          ZERO GRAVITY <span class="zg-track" aria-hidden="true"><span class="zg-knob"></span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="sec sec-work">
+    <div class="sec-head">
+      <h2 class="sec-title">WORK <sup id="workCount"></sup></h2>
+      <p class="sec-note">1학년 동안의 작업 — 클릭하면 상세 페이지로 이동해요.</p>
+    </div>
+    <ol class="work-list" id="workList"></ol>
+  </section>
+
+  <!-- ARCHIVE -->
+  <section id="archive" class="sec sec-archive">
+    <div class="sec-head">
+      <h2 class="sec-title">ARCHIVE</h2>
+      <p class="sec-note">분야별로 정리한 작업</p>
+    </div>
+    <div class="archive-grid" id="archiveGrid"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="sec sec-about">
+    <div class="sec-head">
+      <h2 class="sec-title">ABOUT</h2>
+    </div>
+    <div class="about" id="about-body"></div>
+  </section>
+
+  <footer class="site-footer">
+    <span>2026 © KIM JAEMIN</span>
+    <a href="#" data-top>BACK TO TOP ↑</a>
+  </footer>
+</main>
+
+<!-- 상세 페이지 -->
+<div id="detail" class="detail" hidden role="dialog" aria-modal="true"></div>
+
+<!-- 검색 -->
+<div id="search" class="search" hidden role="dialog" aria-modal="true" aria-label="작업물 검색">
+  <div class="search-inner">
+    <div class="search-bar">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
+      <input id="searchInput" type="search" placeholder="작업명, 분야, 사용 툴로 찾기" autocomplete="off" aria-label="검색어">
+      <button type="button" class="search-close" data-close-search aria-label="검색 닫기">ESC</button>
+    </div>
+    <div class="search-chips" id="searchChips"></div>
+    <ul class="search-results" id="searchResults"></ul>
+  </div>
+</div>
+
+<!-- WORK 목록 미리보기 -->
+<div id="rowPreview" class="row-preview" aria-hidden="true"><img alt=""></div>
+
+<script src="js/data.js"></script>
+<script src="assets/img/jump-data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
